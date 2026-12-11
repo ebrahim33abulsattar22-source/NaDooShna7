@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Nadoosha ✨ 18.02.2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #fcf8f2;
+      --paper-card: #ffffff;
+      --ink-dark: #1c1917;
+      --ink-muted: #57534e;
+      --terracotta: #d95d39;
+      --warm-gold: #c8963e;
+      --soft-sand: #f3eadc;
+      --border-subtle: rgba(28, 25, 23, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Alexandria', sans-serif;
+      background-color: #ebe3d5;
+      color: var(--ink-dark);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow-x: hidden;
+    }
+
+    .en-font {
+      font-family: 'Space Grotesk', sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .serif-en {
+      font-family: 'Playfair Display', serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* MAIN SHELL */
+    .editorial-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      background-color: var(--bg-cream);
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(217, 93, 57, 0.06) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(200, 150, 62, 0.08) 0px, transparent 50%);
+      position: relative;
+      padding-bottom: 125px;
+      box-shadow: 0 20px 60px rgba(28, 25, 23, 0.12);
+    }
+
+    /* FLOATING PETALS / CONFETTI CANVAS */
+    #confettiCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    /* ================= COVER / PASSCODE GATE ================= */
+    .cover-gate {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 32px 24px 120px;
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      z-index: 20;
+    }
+
+    .cover-gate.opened {
+      opacity: 0;
+      transform: translateY(-30px) scale(0.98);
+      pointer-events: none;
+      height: 0;
+      min-height: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .issue-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px solid var(--ink-dark);
+      padding-bottom: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .cover-hero {
+      text-align: center;
+      margin: 24px 0;
+    }
+
+    .cover-kicker {
+      font-size: 12px;
+      color: var(--terracotta);
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .cover-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--ink-dark);
+      margin-bottom: 18px;
+    }
+
+    .arch-photo-frame {
+      width: 240px;
+      height: 290px;
+      margin: 0 auto;
+      border-radius: 130px 130px 18px 18px;
+      padding: 8px;
+      background: var(--paper-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 18px 36px rgba(28, 25, 23, 0.08);
+      position: relative;
+    }
+
+    .arch-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 122px 122px 12px 12px;
+      filter: contrast(1.03) saturate(0.95);
+    }
+
+    .date-stamp-badge {
+      position: absolute;
+      bottom: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink-dark);
+      color: var(--bg-cream);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      white-space: nowrap;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    }
+
+    .key-box {
+      margin-top: 28px;
+      text-align: center;
+    }
+
+    .key-hint {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .key-input-row {
+      display: flex;
+      gap: 8px;
+      max-width: 310px;
+      margin: 0 auto;
+    }
+
+    .key-input {
+      flex: 1;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(28, 25, 23, 0.2);
+      background: var(--paper-card);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      text-align: center;
+      color: var(--ink-dark);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .key-input:focus {
+      border-color: var(--terracotta);
+    }
+
+    .key-submit {
+      padding: 13px 22px;
+      border-radius: 14px;
+      border: none;
+      background: var(--terracotta);
+      color: #fff;
+      font-family: 'Alexandria', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .key-submit:active {
+      transform: scale(0.96);
+    }
+
+    .key-error {
+      min-height: 20px;
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    /* ================= UNLOCKED EXPERIENCE ================= */
+    .story-flow {
+      display: none;
+      opacity: 0;
+      padding: 28px 20px;
+      transition: opacity 0.8s ease;
+    }
+
+    .story-flow.active {
+      display: block;
+      opacity: 1;
+    }
+
+    .top-edition-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(28, 25, 23, 0.12);
+      margin-bottom: 24px;
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    /* HERO GREETING */
+    .greeting-hero {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .pill-tag {
+      display: inline-block;
+      background: var(--soft-sand);
+      color: var(--terracotta);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .main-headline {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--ink-dark);
+      margin-bottom: 10px;
+    }
+
+    .sub-headline {
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+
+    /* COUNTDOWN TICKET */
+    .ticket-card {
+      background: var(--ink-dark);
+      color: var(--bg-cream);
+      border-radius: 24px;
+      padding: 24px 18px;
+      margin-bottom: 22px;
+      position: relative;
+      box-shadow: 0 18px 35px rgba(28, 25, 23, 0.18);
+    }
+
+    .ticket-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      font-size: 12.5px;
+      color: #d6d3d1;
+    }
+
+    .ticket-target {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px 10px;
+      border-radius: 8px;
+      color: #fbbf24;
+      font-weight: 700;
+    }
+
+    .counter-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      direction: ltr;
+    }
+
+    .counter-unit {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 14px 4px;
+      text-align: center;
+    }
+
+    .counter-digits {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .counter-name {
+      font-size: 11px;
+      color: #a8a29e;
+      margin-top: 4px;
+    }
+
+    .ticket-divider {
+      border-top: 1.5px dashed rgba(255, 255, 255, 0.16);
+      margin: 18px 0 14px;
+    }
+
+    .ticket-footer-text {
+      text-align: center;
+      font-size: 13px;
+      color: #fde68a;
+      font-weight: 600;
+    }
+
+    /* MILESTONE STRIP */
+    .milestone-box {
+      background: var(--paper-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 15px 18px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03);
+    }
+
+    .milestone-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .milestone-date {
+      background: var(--soft-sand);
+      color: var(--terracotta);
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    /* INTERACTIVE ENVELOPE / WISHES NOTE */
+    .letter-paper {
+      background: var(--paper-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 26px 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 12px 30px rgba(28, 25, 23, 0.05);
+      position: relative;
+    }
+
+    .wax-seal-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      margin: 0 auto 14px;
+      box-shadow: 0 6px 14px rgba(217, 93, 57, 0.3);
+    }
+
+    .letter-heading {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-dark);
+      margin-bottom: 14px;
+    }
+
+    .letter-paragraph {
+      font-size: 15px;
+      line-height: 1.95;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    .letter-paragraph strong {
+      color: var(--ink-dark);
+      font-weight: 700;
+    }
+
+    /* INTERACTIVE WISH BUTTON */
+    .wish-box {
+      background: var(--soft-sand);
+      border-radius: 22px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .wish-btn {
+      background: var(--ink-dark);
+      color: var(--bg-cream);
+      border: none;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-family: 'Alexandria', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .wish-btn:active {
+      transform: scale(0.96);
+    }
+
+    .wish-reveal {
+      margin-top: 14px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--terracotta);
+      min-height: 22px;
+      line-height: 1.7;
+    }
+
+    /* SIGNATURE BLOCK */
+    .signature-card {
+      text-align: center;
+      padding: 18px;
+      border-top: 1px solid rgba(28, 25, 23, 0.1);
+    }
+
+    .sig-arabic {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink-dark);
+      margin-bottom: 6px;
+    }
+
+    .sig-english {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 17px;
+      color: var(--terracotta);
+      font-weight: 600;
+    }
+
+    /* FIXED SPOTIFY PLAYER */
+    .player-dock {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 440px;
+      background: rgba(252, 248, 242, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(28, 25, 23, 0.09);
+      padding: 10px 14px;
+      z-index: 50;
+    }
+
+    .player-inner {
+      width: 100%;
+      height: 80px;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .player-inner iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="editorial-shell">
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- COVER GATE -->
+    <section class="cover-gate" id="coverGate">
+      <div class="issue-header">
+        <span>SPECIAL EDITION</span>
+        <span class="en-font">VOL. 17 • 2027</span>
+      </div>
+
+      <div class="cover-hero">
+        <div class="cover-kicker">A Birthday Keepsake For</div>
+        <h1 class="cover-title">Nadoosha</h1>
+
+        <div class="arch-photo-frame">
+          <img src="https://i.ibb.co/JR791kCV/1cbe41c06a5ea5e58b90d0540f1107f9.jpg" alt="Nadoosha">
+          <div class="date-stamp-badge">18 . 02 . 2010</div>
+        </div>
+
+        <div class="key-box">
+          <div class="key-hint">اكتبي كلمة السر عشان تفتحي هديتك ✨</div>
+          <div class="key-input-row">
+            <input type="password" id="passField" class="key-input" placeholder="Password" autocomplete="off">
+            <button type="button" class="key-submit" onclick="openGift()">افتحي</button>
+          </div>
+          <div class="key-error" id="passError"></div>
+        </div>
+      </div>
+
+      <div></div>
+    </section>
+
+    <!-- UNLOCKED CONTENT -->
+    <main class="story-flow" id="storyFlow">
+      <div class="top-edition-bar">
+        <span>إهداء خاص لندوشة 🤍</span>
+        <span class="en-font">18 FEB 2027</span>
+      </div>
+
+      <!-- GREETING -->
+      <header class="greeting-hero">
+        <div class="pill-tag">✨ قبل الكل وبكل حب ✨</div>
+        <h2 class="main-headline">كل سنة وانتي أغلى الناس يا ندوشة 🎂</h2>
+        <p class="sub-headline">
+          حبيت أعملك حاجة مختلفة تفضل ذكرى حلوة بينا، عشان داخلين على سنة جديدة وعيد ميلادك قرب، وقبل أي كلام عايزك دايماً متأكدة إنك أهم حد عندي 🤍
+        </p>
+      </header>
+
+      <!-- COUNTDOWN TICKET -->
+      <section class="ticket-card">
+        <div class="ticket-top">
+          <span>⏳ باقي على يومك المميز</span>
+          <span class="ticket-target en-font">18/2/2027</span>
+        </div>
+
+        <div class="counter-row">
+          <div class="counter-unit">
+            <div class="counter-digits" id="dVal">0</div>
+            <div class="counter-name">يوم</div>
+          </div>
+          <div class="counter-unit">
+            <div class="counter-digits" id="hVal">00</div>
+            <div class="counter-name">ساعة</div>
+          </div>
+          <div class="counter-unit">
+            <div class="counter-digits" id="mVal">00</div>
+            <div class="counter-name">دقيقة</div>
+          </div>
+          <div class="counter-unit">
+            <div class="counter-digits" id="sVal">00</div>
+            <div class="counter-name">ثانية</div>
+          </div>
+        </div>
+
+        <div class="ticket-divider"></div>
+        <div class="ticket-footer-text">
+          مستني اللحظة اللي تكملي فيها <span class="en-font">17</span> سنة يا أجمل ندوشة ✨
+        </div>
+      </section>
+
+      <!-- BIRTH MILESTONE -->
+      <div class="milestone-box">
+        <span class="milestone-label">🎈 اليوم اللي نورتي فيه الدنيا</span>
+        <span class="milestone-date en-font">18/2/2010</span>
+      </div>
+
+      <!-- BIRTHDAY LETTER -->
+      <article class="letter-paper">
+        <div class="wax-seal-icon">💌</div>
+        <h3 class="letter-heading">رسالة لعيد ميلادك اللي قرب</h3>
+        <p class="letter-paragraph">
+          عارف إن عيد ميلادك لسه مجاش، بس أنا حبيت أسبق الدنيا كلها وأكون أول واحد يقولك <strong>كل سنة وانتي طيبة وبألف خير</strong>.<br><br>
+          يوم <strong class="en-font">18/2/2010</strong> مش مجرد تاريخ عادي، ده اليوم اللي اتولدت فيه أقرب إنسانة لقلبي. ربنا يجعل سنتك الجديدة مليانة فرحة ونجاح ويحققلك كل اللي نفسك فيه، وتفضلي دايماً جنبي ومالية حياتي 🫂❤️
+        </p>
+      </article>
+
+      <!-- INTERACTIVE CELEBRATION BUTTON -->
+      <section class="wish-box">
+        <button type="button" class="wish-btn" onclick="celebrateMoment()">دوسي هنا عشان تحتفلي مقدماً 🎉</button>
+        <div class="wish-reveal" id="wishReveal"></div>
+      </section>
+
+      <!-- SIGNATURE -->
+      <footer class="signature-card">
+        <div class="sig-arabic">ربنا يخليكي ليا وما يحرمنيش منك أبداً 🫂❤️</div>
+        <div class="sig-english">My Nadooshy, my closest person</div>
+      </footer>
+    </main>
+
+    <!-- SPOTIFY PLAYER -->
+    <div class="player-dock">
+      <div class="player-inner">
+        <iframe src="https://open.spotify.com/embed/track/2VHp98YYcFKrAy09IaiXN2?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const wishesList = [
+      "يارب السنه دي تكون احلى سنه ليكي ياندوشه وربنا يخليكي ليا يا احلى ندوشه في الدنيا ❤️✨",
+      "أحلى 17 سنة في الدنيا عشان انتي فيها 🎂🎈",
+      "دايماً أقرب حد ليا وأغلى حد عندي 🫂🤍",
+      "كل سنة وانتي منورة حياتي بوجودك 😘🎉"
+    ];
+    let wishIndex = 0;
+
+    function openGift() {
+      const code = document.getElementById('passField').value.trim().toLowerCase();
+      const err = document.getElementById('passError');
+
+      if (code === 'nada') {
+        document.getElementById('coverGate').classList.add('opened');
+        setTimeout(() => {
+          document.getElementById('storyFlow').classList.add('active');
+          startBirthdayTimer();
+          launchConfetti(45);
+        }, 320);
+      } else {
+        err.textContent = 'كلمة السر مش صح، جربي تاني ❌';
+        setTimeout(() => {
+          err.textContent = '';
+        }, 2500);
+      }
+    }
+
+    document.getElementById('passField').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') openGift();
+    });
+
+    function startBirthdayTimer() {
+      const target = new Date('2027-02-18T00:00:00');
+
+      function render() {
+        const diff = target - new Date();
+        if (diff > 0) {
+          const days = Math.floor(diff / 86400000);
+          const hours = Math.floor((diff / 3600000) % 24);
+          const mins = Math.floor((diff / 60000) % 60);
+          const secs = Math.floor((diff / 1000) % 60);
+
+          document.getElementById('dVal').textContent = days.toLocaleString('en-US', { useGrouping: false });
+          document.getElementById('hVal').textContent = hours.toLocaleString('en-US', { minimumIntegerDigits: 2, useGrouping: false });
+          document.getElementById('mVal').textContent = mins.toLocaleString('en-US', { minimumIntegerDigits: 2, useGrouping: false });
+          document.getElementById('sVal').textContent = secs.toLocaleString('en-US', { minimumIntegerDigits: 2, useGrouping: false });
+        } else {
+          document.getElementById('dVal').textContent = '0';
+          document.getElementById('hVal').textContent = '00';
+          document.getElementById('mVal').textContent = '00';
+          document.getElementById('sVal').textContent = '00';
+        }
+      }
+
+      render();
+      setInterval(render, 1000);
+    }
+
+    function celebrateMoment() {
+      const box = document.getElementById('wishReveal');
+      box.textContent = wishesList[wishIndex % wishesList.length];
+      wishIndex++;
+      launchConfetti(35);
+    }
+
+    /* CONFETTI ENGINE */
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    let pieces = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function launchConfetti(count) {
+      const palette = ['#d95d39', '#c8963e', '#1c1917', '#e07a5f', '#f2cc8f'];
+      for (let i = 0; i < count; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: -15 - Math.random() * 60,
+          w: Math.random() * 8 + 5,
+          h: Math.random() * 5 + 4,
+          vx: (Math.random() - 0.5) * 2.5,
+          vy: Math.random() * 2.8 + 1.5,
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 6,
+          color: palette[Math.floor(Math.random() * palette.length)]
+        });
+      }
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach((p, idx) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+        if (p.y > canvas.height + 20) {
+          pieces.splice(idx, 1);
+        }
+      });
+      requestAnimationFrame(animateConfetti);
+    }
+    animateConfetti();
+  </script>
+</body>
+</html>
